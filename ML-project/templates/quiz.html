@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Quiz</title>
+  <style>
+    /* General Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      color: #f8f8f8;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 60px 20px;
+    }
+
+    .quiz-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 750px;
+      padding: 40px 50px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 25px;
+      background: linear-gradient(90deg, #ffd54f, #ff6f61);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .question {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 20px 25px;
+      transition: 0.3s ease;
+    }
+
+    .question:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .question b {
+      font-size: 1.15rem;
+      color: #ffeb99;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease;
+    }
+
+    label:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    input[type="radio"] {
+      accent-color: #ffeb99;
+      margin-right: 10px;
+      transform: scale(1.2);
+      vertical-align: middle;
+    }
+
+    .submit-btn {
+      background: linear-gradient(90deg, #ffb74d, #ff6f61);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 22px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+      width: 100%;
+      text-align: center;
+    }
+
+    .submit-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #ffa726, #f4511e);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 0.9rem;
+      color: #ddd;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-container {
+        padding: 25px;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Engineering Quiz</h1>
+    <form method="POST">
+      <input type="hidden" name="start_time" value="{{ start_time }}">
+
+      {% for q_idx in range(questions|length) %}
+        <div class="question">
+          <b>Q{{ q_idx + 1 }}: {{ questions[q_idx].q }}</b>
+          {% for opt_idx in range(questions[q_idx].options|length) %}
+            <label>
+              <input type="radio" name="q{{ q_idx }}" value="{{ opt_idx }}" required>
+              {{ questions[q_idx].options[opt_idx] }}
+            </label>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="submit-btn">Submit Quiz</button>
+    </form>
+
+    <footer>
+      <p>© 2025 Engineering Quiz | AI-Based Learning Support</p>
+    </footer>
+  </div>
+</body>
+</html>

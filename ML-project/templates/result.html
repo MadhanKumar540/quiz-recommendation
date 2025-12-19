@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Result</title>
+  <style>
+    /* General Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 60px 20px;
+    }
+
+    .result-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 700px;
+      padding: 40px 50px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #ffb74d, #ff6f61);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin: 12px 0;
+    }
+
+    b {
+      color: #ffeb99;
+    }
+
+    h2 {
+      margin-top: 25px;
+      font-size: 1.4rem;
+      color: #ffd54f;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin-top: 15px;
+      text-align: left;
+    }
+
+    li {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      padding: 12px 15px;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    li:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-3px);
+    }
+
+    a {
+      color: #ffeb99;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      background: linear-gradient(90deg, #ffb74d, #ff6f61);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #ffa726, #f4511e);
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      color: #ddd;
+    }
+
+    @media (max-width: 600px) {
+      .result-container {
+        padding: 25px;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="result-container">
+    <h1>Quiz Result</h1>
+    <p><b>Recommended Course:</b> {{ recommended_course }}</p>
+    <p><b>Weakest Skill:</b> {{ weakest_skill }}</p>
+
+    <h2>Suggested Resources</h2>
+    <ul>
+      {% for res in resources %}
+        <li><a href="{{ res.url }}" target="_blank">{{ res.title }}</a></li>
+      {% endfor %}
+    </ul>
+
+    <a href="/" class="btn">Take Quiz Again</a>
+
+    <footer>
+      <p>© 2025 Engineering Quiz | AI-Based Learning Support</p>
+    </footer>
+  </div>
+</body>
+</html>
